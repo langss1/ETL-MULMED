@@ -1,0 +1,5 @@
+train: Manusia_dataset/images/train
+val: Manusia_dataset/images/val
+
+nc: 1
+names: ['person']
