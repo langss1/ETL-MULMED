@@ -5,78 +5,104 @@
 ![OpenCV](https://img.shields.io/badge/OpenCV-Computer_Vision-green?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-Active-success?style=for-the-badge)
 
-A **Computer Vision–based traffic enforcement system** designed to support **Smart City** initiatives.  
-This system automatically detects, tracks, and classifies vehicles violating **one-way (lawan arah)** traffic rules in real time using deep learning and motion analysis.
-
-The application features **robust object filtering**, **centroid-based tracking**, and a **professional dashboard overlay** to ensure accurate and reliable violation detection.
+A robust Computer Vision system designed for **Smart City** initiatives. This application automatically detects, tracks, and classifies vehicles violating **One-Way (Lawan Arah)** traffic rules in real-time. It features a professional dashboard overlay, rigorous duplicate filtering, and efficient centroid tracking.
 
 ---
 
-## 📹 System Demo
+## 📹 **System Demo**
 
-<p align="center">
-  <img src="detection_demo.gif" width="100%" />
-</p>
-
-<p align="center">
-  <i>
-    Real-time detection of one-way traffic violations.<br/>
-    Red bounding boxes indicate violations, green boxes indicate compliant vehicles.
-  </i>
-</p>
+<div align="center">
+  <video src="https://github.com/user-attachments/assets/DEMO_VIDEO_PLACEHOLDER.mp4" width="100%" autoplay loop muted></video>
+  <p><i>*Real-time detection of one-way violations. Red boxes indicate violations, green boxes indicate compliant vehicles.*</i></p>
+  <!-- NOTE: For GitHub, upload 'detection_demo.mp4' to the release or drag-and-drop into the editor to get a proper asset link -->
+  <a href="./detection_demo.mp4">📥 Download Demo Video</a>
+</div>
 
 ---
 
-### 🎞 Convert Video to GIF (Optional)
+## 🧠 **System Architecture**
 
-To display an auto-playing demo on GitHub README, convert the output video to GIF using `ffmpeg`:
+This project uses a pipeline capability to process video feeds efficiently:
 
-```bash
-ffmpeg -i input.mp4 -vf "fps=8,scale=800:-1" demo.gif
-
-
-## 🧠 System Architecture
-
-The system processes video streams through a structured pipeline:
-
-1. **Input Source**  
-   Supports CCTV IP streams and prerecorded video files (`.mp4`).
-
-2. **Object Detection (YOLOv8n)**  
-   - Detects **motorcycles** and **cars**  
-   - Filters out non-vehicle objects (e.g., pedestrians)
-
-3. **Preprocessing & NMS**  
-   - Merges overlapping detections (e.g., rider + motorcycle)  
-   - Ensures **1 real vehicle = 1 tracking ID**, preventing double counting
-
-4. **Centroid Tracking**  
-   - Assigns persistent IDs to vehicles  
-   - Maintains trajectory history using a deque structure
-
-5. **Violation Logic Engine**  
-   - Analyzes movement direction relative to a virtual boundary  
-   - **Left → Right** → `PATUH` (Compliant) ✅  
-   - **Right → Left** → `MELANGGAR` (Violation) ❌  
-
-6. **Visualization Dashboard**  
-   - Displays a glassmorphism-style HUD  
-   - Shows real-time counters, IDs, and violation status
+1.  **Input Source**: Accepts CCTV IP streams or prerecorded video files (`.mp4`).
+2.  **Object Detection (YOLOv8n)**:
+    *   Detects **Motorcycles** and **Cars**.
+    *   *Intelligent Filtering*: Ignores pedestrians and non-vehicle objects.
+3.  **Preprocessing & NMS**:
+    *   **Merge Logic**: Merges overlapping bounding boxes (e.g., Rider overlapping their Bike) to ensure **1 Real Vehicle = 1 Track ID**. prevent double counting.
+4.  **Centroid Tracking**:
+    *   Assigns unique IDs to objects.
+    *   Maintains trajectory history (`deque`) to analyze movement vectors.
+5.  **Violation Logic Engine**:
+    *   Analyzes the vector movement relative to a virtual geographic boundary (The Line).
+    *   **Left ➔ Right**: `PATUH` (Compliant) ✅
+    *   **Right ➔ Left**: `MELANGGAR` (Violation) ❌
+6.  **Visualization Dashboard**:
+    *   Renders a Glassmorphism HUD with real-time counters and status.
 
 ---
 
-## 📂 Project Structure
+## 📂 **Project Structure**
 
 ```bash
 📦 ComputerVision-Etilang-One-Way
  ┣ 📂 assets
  ┃ ┗ 📂 weights
- ┃   ┗ 📜 yolov8n.pt        # Pre-trained YOLOv8 model
- ┣ 📂 experiments           # Research & deprecated scripts
- ┣ 📂 results               # Output videos & logs
- ┣ 📂 sample_videos         # Test datasets
- ┣ 📂 training              # Training configs & scripts
- ┣ 📂 utilities             # Helper tools (labeling, etc.)
- ┣ 📜 traffic_monitor.py    # 🚀 Main application
- ┣ 📜 detection_demo.gif    # Demo visualization
- ┗ 📜 README.md             # Documentation
+ ┃ ┃ ┗ 📜 yolov8n.pt       # Pre-trained YOLOv8 model
+ ┣ 📂 experiments          # Research & deprecated scripts
+ ┣ 📂 results Trains       # Output artifacts (videos/logs)
+ ┣ 📂 sample_videos        # Test datasets
+ ┣ 📂 training             # Training configurations & scripts
+ ┣ 📂 utilities            # Helper tools (labeling, etc)
+ ┣ 📜 traffic_monitor.py   # 🚀 MAIN APPLICATION CORE
+ ┣ 📜 detection_demo.mp4   # Demo output result
+ ┗ 📜 README.md            # Documentation
+```
+
+---
+
+## 🚀 **Getting Started**
+
+### **Prerequisites**
+*   Python 3.8+
+*   GPU (Recommended for real-time performance)
+
+### **Installation**
+1.  **Clone the repository**
+    ```bash
+    git clone https://github.com/YourUsername/CV-Etilang-OneWay.git
+    cd CV-Etilang-OneWay
+    ```
+
+2.  **Install Dependencies**
+    ```bash
+    pip install ultralytics opencv-python numpy
+    ```
+
+### **Usage**
+Run the main monitoring script:
+```bash
+python traffic_monitor.py --source sample_videos/Test1.mp4
+```
+
+**Arguments:**
+*   `--source`: Path to video file or Camera ID (e.g., `0` for webcam).
+*   `--weights`: Path to custom model weights (default: `yolov8n.pt`).
+*   `--conf`: Confidence threshold (0.0 - 1.0).
+
+---
+
+## 📈 **Performance & Logic**
+
+| Logic Component | Description |
+| :--- | :--- |
+| **Object Merging** | Uses Intersection-Over-Union (IoU) to fuse "Rider" and "Motor" boxes into a single entity. |
+| **Direction Check** | Calculates `Delta X` over the last 5 frames. Absolute movement > 30px is required to trigger a status change, filtering jitter. |
+| **Persistence** | Tracks must exist for >40 frames to be counted, preventing ghost detections. |
+
+---
+
+## 🛡️ **License**
+This project is for educational and research purposes.
+
+---
