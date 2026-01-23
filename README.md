@@ -27,6 +27,14 @@ The application features **robust object filtering**, **centroid-based tracking*
 
 ---
 
+### 🎞 Convert Video to GIF (Optional)
+
+To display an auto-playing demo on GitHub README, convert the output video to GIF using `ffmpeg`:
+
+```bash
+ffmpeg -i input.mp4 -vf "fps=8,scale=800:-1" demo.gif
+
+
 ## 🧠 System Architecture
 
 The system processes video streams through a structured pipeline:
