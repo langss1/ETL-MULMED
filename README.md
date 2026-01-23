@@ -1,3 +1,6 @@
+![System Demo](promo.png)
+
+
 # 🚦 ETLE Monitoring System (One-Way Enforcement)
 
 ![Python](https://img.shields.io/badge/Python-3.8%2B-blue?style=for-the-badge&logo=python)
