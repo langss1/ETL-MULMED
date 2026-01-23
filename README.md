@@ -15,6 +15,7 @@ A robust Computer Vision system designed for **Smart City** initiatives. This ap
   <video src="https://github.com/user-attachments/assets/DEMO_VIDEO_PLACEHOLDER.mp4" width="100%" autoplay loop muted></video>
   <p><i>*Real-time detection of one-way violations. Red boxes indicate violations, green boxes indicate compliant vehicles.*</i></p>
   <!-- NOTE: For GitHub, upload 'detection_demo.mp4' to the release or drag-and-drop into the editor to get a proper asset link -->
+  ffmpeg -i detection_demo.mp4 -vf "fps=10,scale=960:-1" detection_demo.gif
   <a href="./detection_demo.mp4">📥 Download Demo Video</a>
 </div>
 
